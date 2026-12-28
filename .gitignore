@@ -1,0 +1,10 @@
+# Personal trade screenshots
+setups/
+
+# Journal backups and exports (personal trades, and settings)
+*.json
+*.xlsx
+*.csv
+
+# Windows download markers
+*Zone.Identifier
