@@ -23,7 +23,7 @@ It is one HTML file. There is nothing to install, no account and no server.
 
 ## Quick start
 
-1. Download [`trading_app_v9.1.html`](trading_app_v9.1.html), or use **Code → Download ZIP**.
+1. Download [`index.html`](index.html), or use **Code → Download ZIP**.
 2. Put it in a permanent folder and open it in your browser. See [Your data](#your-data) for why the folder matters.
 3. Open **Strategies & Settings** and enter your risk per trade, as a fixed amount or as a percentage of your account.
 4. Optional: add the free API keys below.
@@ -87,7 +87,7 @@ The last three show historical hit rates in the app. Their ratings were tuned on
 
 ## Development
 
-All the HTML, CSS and JavaScript is in `trading_app_v9.1.html`, with no build step. Edit the file and refresh the browser.
+All the HTML, CSS and JavaScript is in `index.html`, with no build step. Edit the file and refresh the browser.
 
 ## Disclaimer
 
