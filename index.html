@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Trading Journal v9.1</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E📈%3C/text%3E%3C/svg%3E">
+<title>Trading Journal</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22 viewBox=%220 0 100 100%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x2=%220%22 y2=%221%22%3E%3Cstop stop-color=%22%233a3a3c%22/%3E%3Cstop offset=%221%22 stop-color=%22%231d1d1f%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22url(%23g)%22/%3E%3Cg transform=%22translate(19 19) scale(2.5833)%22 fill=%22none%22 stroke=%22%2330d158%22 stroke-width=%222.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 17l5.5-5.5 4 4L21 7%22/%3E%3Cpath d=%22M15 7h6v6%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Trading Journal"><meta name="application-name" content="Trading Journal">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
 <style>
 /* ===== Apple-style tokens: system colours, grouped backgrounds, label hierarchy. Dark is its own set of steps. ===== */
@@ -360,7 +361,7 @@ if(!S.cfg.rk){if(+S.cfg.risk===200)delete S.cfg.risk;S.cfg.rk=1}
 /* stored copies of built-in types from before stop rules existed get the rule of their type, once */
 if(!S.cfg.sr){(S.custom||[]).forEach(x=>{const b=BUILTIN.find(q=>q.id===x.id);if(b?.plan&&!x.plan)x.plan={...b.plan}});S.cfg.sr=1}
 [...S.planner,...S.journal].forEach(r=>{const p=r.p;if(r.strat!=='ziv'||!p)return;if(p.gtr==='Broken / unclear'&&!p.ws)p.ws='Other';if(p.zct&&!p.av)p.av='Compress';['gtr','glq','ztf','zgd','zer','zcl','zct'].forEach(k=>delete p[k])})};
-function boot(){$('#ver').textContent='v'+VERSION;document.title='Trading Journal v'+VERSION;try{const j=localStorage.getItem(KEY)||localStorage.getItem('tj');if(j)S=Object.assign(S,JSON.parse(j))}catch(e){}S.cfg={...S.cfg};S.notes??={};S.alerts??=[];S.names??={};migrate();applyTheme();
+function boot(){$('#ver').textContent='v'+VERSION;try{const j=localStorage.getItem(KEY)||localStorage.getItem('tj');if(j)S=Object.assign(S,JSON.parse(j))}catch(e){}S.cfg={...S.cfg};S.notes??={};S.alerts??=[];S.names??={};migrate();applyTheme();
 setTimeout(()=>{const due=()=>{const m=S.cfg.ar===undefined?15:+S.cfg.ar;return m>0&&S.cfg.fh&&(S.planner.length||S.journal.length)&&(!S.cfg.lastRefresh||Date.now()-new Date(S.cfg.lastRefresh)>m*6e4)};if(due())refreshAll(true);setInterval(()=>{if(due()&&document.visibilityState!=='hidden')refreshAll(true)},6e4)},800);render();gBoot()}
 /* ===== Sync between devices through the user's own Google Drive (hidden app folder; the app can't see any other file) =====
    One JSON file holds everything except device-only items. Each device remembers the last version it synced ("base"),
