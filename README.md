@@ -2,7 +2,7 @@
 
 A trading journal for swing traders that runs entirely in your browser. Plan a setup, score it before you buy, size the position by your own risk, and see later what actually worked.
 
-It is one HTML file. There is nothing to install, no account and no server.
+It is one HTML file. There is nothing to install, no account needed and no server.
 
 ![Dashboard with demo data](docs/dashboard.png)
 
@@ -19,6 +19,7 @@ It is one HTML file. There is nothing to install, no account and no server.
 - **Dashboard** – win rate, expectancy, drawdown, portfolio heat, which parameters helped, and a comparison with the S&P 500.
 - **Diary** – a daily note next to that day's trades, and all your lessons in one searchable list.
 - **Your own setup types** – build them from a library of indicators, then share them with a text code or a file.
+- **Google sync** (optional) – keeps trades, diary, settings and API keys the same on all your devices, through your own Google Drive.
 - **Backup** – JSON backup and restore, plus Excel export and import.
 
 ## Quick start
@@ -70,8 +71,22 @@ The last three show historical hit rates in the app. Their ratings were tuned on
 
 - Trades, notes, settings and API keys are saved in **your browser's local storage**. There is no server that receives them.
 - The data belongs to one browser and one file location. **If you move or rename the file, or switch browser, the journal may look empty.** Clearing site data deletes it.
+- With **Google sync** on, a copy is also kept in a private app folder in your own Google Drive, including your API keys. The journal cannot see your other files.
 - **Back up regularly** with **Export Backup (JSON)** in Strategies & Settings, and restore it with **Import Backup (JSON)**. API keys are not included in backups.
-- The browser contacts Finnhub and Twelve Data directly, with your key and the tickers you look up. Fonts, charts and Excel support load from Google Fonts and cdnjs, so those need an internet connection.
+- The browser contacts Finnhub and Twelve Data directly, with your key and the tickers you look up. With Google sync on, it also contacts Google. Fonts, charts and Excel support load from Google Fonts and cdnjs, so those need an internet connection.
+
+## Google sync
+
+Sync works when the journal is opened from a website, not from a local file. Press **Connect Google account** in Strategies & Settings on each device.
+
+- While you are signed in, changes upload a few seconds after you make them, and changes from other devices arrive when you open or return to the journal and every two minutes.
+- Changes from two devices are merged trade by trade and field by field. If the same field changed on both, the newer value wins. Diary text from both is kept.
+- On a new device you connect once. Your trades, settings and API keys are downloaded and stay in that browser.
+- Google sign-in lasts about an hour. After that the journal keeps working without asking for anything. Only when you have changes that are not backed up, a bar at the top offers **Back up now**, which signs you in again and syncs.
+- While you are signed out, the journal can't know about changes from your other devices. Click the cloud icon to fetch them.
+- To delete the copy, open Google Drive on a computer → **Settings → Manage apps**, and use **Options** next to the app to disconnect it. Google then deletes its private folder.
+
+If you host your own copy, create an OAuth client ID (type **Web application**) with the Google Drive API enabled, add your site's address as an authorized JavaScript origin, and replace `GCID` in `index.html` with your own. If you leave `GCID` empty, sync is hidden.
 
 ## Keyboard shortcuts
 
