@@ -20,6 +20,7 @@ It is one HTML file. There is nothing to install, no account needed and no serve
 - **Diary** – a daily note next to that day's trades, and all your lessons in one searchable list.
 - **Your own setup types** – build them from a library of indicators, then share them with a text code or a file.
 - **Google sync** (optional) – keeps trades, diary, settings and API keys the same on all your devices, through your own Google Drive.
+- **Phone and computer** – on a phone, all screens are in a bar at the bottom and tables turn into cards.
 - **Backup** – JSON backup and restore, plus Excel export and import.
 
 ## Quick start
