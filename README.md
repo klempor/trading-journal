@@ -24,6 +24,10 @@ It is one HTML file. There is nothing to install, no account needed and no serve
 
 ## Quick start
 
+**Use it online:** open **[klempor.github.io/trading-journal](https://klempor.github.io/trading-journal/)** and continue from step 3. Google sync works only there.
+
+**Or use your own file:**
+
 1. Download [`index.html`](index.html), or use **Code → Download ZIP**.
 2. Put it in a permanent folder and open it in your browser. See [Your data](#your-data) for why the folder matters.
 3. Open **Strategies & Settings** and enter your risk per trade, as a fixed amount or as a percentage of your account.
@@ -107,6 +111,10 @@ All the HTML, CSS and JavaScript is in `index.html`, with no build step. Edit th
 ## Disclaimer
 
 This is a personal record-keeping tool, not financial advice. Scores, stops and sizes are calculations, not recommendations. Market data can be late or wrong, so check prices with your broker before you trade.
+
+## Privacy
+
+See the [Privacy Policy](https://klempor.github.io/trading-journal/privacy.html) and [Terms of Service](https://klempor.github.io/trading-journal/terms.html).
 
 ## License
 
