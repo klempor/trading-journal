@@ -341,7 +341,7 @@ const m$=x=>x==null||isNaN(x)?'–':(x<0?'−$':'$')+n2(Math.abs(x),0),pc=(x,d=0
 const VD=b=>b.st==='no'?['bad','Rejected']:b.st==='na'?['','Incomplete']:b.st==='wait'?['warn','Wait · '+b.gr]:[b.gr==='A'||b.gr==='B'?'good':b.gr==='C'?'warn':'bad','Grade '+b.gr];
 const vTxt=b=>!b?.gt?'':b.st==='ok'?b.gr:VD(b)[1],bt=b=>b?n2(b.tot,1)+(b.gt?` <span class="mu" style="color:inherit;font-size:12px">${vTxt(b)}</span>`:''):'–';
 const sn=r=>strat(r.strat)?.name||r.sn||'No strategy',chip=(t,h)=>`<span class="chip ${t}">${esc(h)}</span>`,cl=x=>x>0?'t-good':x<0?'t-bad':'';
-const VERSION='9.1';
+const VERSION='9.2';
 let view='dash',tm;
 /* ===== Trade helpers ===== */
 const isOpen=t=>t.xp==null||t.xp==='';
